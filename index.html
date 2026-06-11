@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaPashu Digital Twin - Premium Clean Web Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for clean vector icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- MAIN TOP NAVIGATION HEADER -->
+        <header class="main-header">
+            <div class="brand-section">
+                <div class="logo-box">MP</div>
+                <div class="brand-title">
+                    <h1>MetaPashu</h1>
+                    <div class="brand-tagline">Digital Twin • Trust • Prosperity</div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="mobile-menu-toggle" id="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            
+            <!-- Tab Links Switcher (Clean Website Focus, No Mobile App Link) -->
+            <nav class="main-nav" id="main-nav-bar">
+                <a href="#" class="nav-link active" onclick="switchScreen('dashboard', this)">
+                    <i class="fa-solid fa-house"></i> Dashboard
+                </a>
+                <a href="#" class="nav-link" onclick="switchScreen('profile', this)">
+                    <i class="fa-solid fa-cow"></i> Star Profile
+                </a>
+                <a href="#" class="nav-link" onclick="switchScreen('register', this)">
+                    <i class="fa-solid fa-clipboard-list"></i> Registration
+                </a>
+                <a href="#" class="nav-link" onclick="switchScreen('rewards', this)">
+                    <i class="fa-solid fa-trophy"></i> Rewards & Badges
+                </a>
+                <a href="#" class="nav-link" onclick="switchScreen('bulls', this)">
+                    <i class="fa-solid fa-dna"></i> Breeding Bulls
+                </a>
+                <a href="#" class="nav-link" onclick="switchScreen('vet', this)">
+                    <i class="fa-solid fa-user-doctor"></i> Vet Portal
+                </a>
+            </nav>
+            
+            <div class="header-right" id="header-right-actions">
+                <!-- Language Toggle Switch -->
+                <div class="lang-switch">
+                    <button class="lang-btn active">EN</button>
+                    <button class="lang-btn">हिं</button>
+                </div>
+                
+                <!-- Toggleable Login Chip State -->
+                <button class="btn-login" id="header-login-btn" onclick="openLoginModal()">Sign In</button>
+                
+                <div class="profile-chip" id="header-profile-chip" onclick="openLoginModal()" style="display: none;">
+                    <img src="assets/farmer_ramesh.png" alt="Ramesh Singh">
+                    <span>Ramesh Singh (#RAM-7821)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== 1. FARMER DASHBOARD SCREEN ==================== -->
+        <section id="screen-dashboard" class="screen-view active">
+            <!-- Hero welcome banner -->
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <h2 id="dashboard-welcome-msg">Welcome, Guest Farmer!</h2>
+                    <p>Enlist your cattle to access digital twin analytics, milk forecasts, and vet checkups.</p>
+                </div>
+                <div class="hero-img-box">
+                    <img id="farmer-avatar-img" src="assets/farmer_ramesh.png" alt="Farmer Ramesh" style="filter: grayscale(100%);">
+                    <img src="assets/cow_gauri.png" alt="Star Cattle">
+                </div>
+            </div>
+
+            <!-- Summary metric tiles -->
+            <div class="summary-grid">
+                <div class="metric-card animals">
+                    <div>
+                        <div class="metric-label">Total Roster</div>
+                        <div id="metric-animals-val" class="metric-value">0 Animals</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-cow"></i></div>
+                </div>
+                <div class="metric-card verified">
+                    <div>
+                        <div class="metric-label">Vet Verified</div>
+                        <div id="metric-verified-val" class="metric-value">0 Active</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-shield-check"></i></div>
+                </div>
+                <div class="metric-card milk">
+                    <div>
+                        <div class="metric-label">Daily Milk Yield</div>
+                        <div id="metric-milk-val" class="metric-value">0.0 Liters</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-tint"></i></div>
+                </div>
+                <div class="metric-card alerts">
+                    <div>
+                        <div class="metric-label">Health Alerts</div>
+                        <div class="metric-value" style="color: var(--accent-orange);">0 Warnings</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                </div>
+                <div class="metric-card points">
+                    <div>
+                        <div class="metric-label">MetaPashu Points</div>
+                        <div id="metric-points-val" class="metric-value" style="color: var(--points-purple);">0 pts</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-trophy"></i></div>
+                </div>
+            </div>
+
+            <!-- Dashboard Columns Split -->
+            <div class="dashboard-split-layout">
+                
+                <!-- Left Column: Actions and Animal Roster -->
+                <div>
+                    <!-- Quick Actions -->
+                    <div class="section-title"><i class="fa-solid fa-bolt"></i> Quick Actions</div>
+                    <div class="actions-card-deck">
+                        <div class="action-btn" onclick="goToRegister()">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Register Animal</span>
+                        </div>
+                        <div class="action-btn">
+                            <i class="fa-solid fa-tint"></i>
+                            <span>Update Milk</span>
+                        </div>
+                        <div class="action-btn">
+                            <i class="fa-solid fa-user-doctor"></i>
+                            <span>Request Vet</span>
+                        </div>
+                        <div class="action-btn">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            <span>Upload Records</span>
+                        </div>
+                    </div>
+
+                    <!-- My Animals Roster -->
+                    <div class="section-title"><i class="fa-solid fa-cow"></i> My Dairy Herd Roster</div>
+                    <div class="animals-grid" id="herd-roster-grid">
+                        <div style="grid-column: span 3; text-align: center; padding: 2rem; background: var(--bg-card); border: 1px dashed var(--border-color); border-radius: var(--card-radius);">
+                            <p style="color: var(--text-muted); font-weight: 700;">Please Sign In to view your verified dairy cattle roster.</p>
+                            <button class="btn-primary" style="margin-top: 0.75rem;" onclick="openLoginModal()">Sign In Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Tasks and Recent Actions -->
+                <div class="side-card-panel">
+                    <div>
+                        <div class="section-title" style="margin-bottom: 0.5rem;"><i class="fa-solid fa-clock"></i> Due Tasks</div>
+                        <div class="task-list" id="dashboard-tasks-list">
+                            <div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; padding: 1rem 0;">No active tasks. Sign in to sync schedules.</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 0.5rem;">
+                        <div class="section-title" style="margin-bottom: 0.5rem;"><i class="fa-solid fa-clipboard-check"></i> Recent Activity</div>
+                        <div class="activity-list" id="dashboard-activity-list">
+                            <div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; padding: 1rem 0;">No recent activity.</div>
+                        </div>
+                    </div>
+
+                    <!-- Gamified Reward Preview Card -->
+                    <div id="reward-preview-card" style="background-color: #faf5ff; border: 1px solid rgba(124,124,237,0.15); border-radius: 0.75rem; padding: 0.85rem; margin-top: auto; display: none; flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.8rem; font-weight: 800; color: var(--points-purple);"><i class="fa-solid fa-award"></i> Reward Tier</span>
+                            <span class="badge-tag purple-pts">Gold Star</span>
+                        </div>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">Next level: **Platinum Farmer** (4,850 / 5,000 pts). Earn points by verifying documents.</p>
+                        <button class="task-action-btn" style="background-color: var(--points-purple); font-size: 0.7rem; width: 100%; border-radius: 4px;" onclick="switchScreen('rewards')">View Rewards Portal</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 2. ANIMAL PROFILE SCREEN ==================== -->
+        <section id="screen-profile" class="screen-view">
+            <!-- Profile Hero -->
+            <div class="profile-hero-card">
+                <img id="prof-img" src="assets/cow_gauri.png" alt="Gauri Cow" class="profile-cow-img">
+                <div class="profile-hero-info">
+                    <div class="profile-id-row">
+                        <div class="profile-meta-title">
+                            <h2 id="prof-name">Gauri</h2>
+                            <div class="profile-badges" id="prof-badges">
+                                <span class="badge-tag healthy">Healthy</span>
+                                <span class="badge-tag verified">Vet Verified</span>
+                                <span class="badge-tag alert-pills">A2 Certified</span>
+                            </div>
+                        </div>
+                        <div class="profile-qr-box">
+                            <div class="qr-code-placeholder">
+                                <i class="fa-solid fa-qrcode" style="font-size: 2.2rem; color: var(--text-dark);"></i>
+                            </div>
+                            <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-dark);">ID: <span id="prof-id">#GIR-0752</span><br>Tap to share</div>
+                        </div>
+                    </div>
+
+                    <!-- Trust Scoring indicators -->
+                    <div class="score-strip">
+                        <div class="score-box">
+                            <span class="score-label">Trust Score</span>
+                            <span class="score-val" id="prof-trust-score">98%</span>
+                        </div>
+                        <div class="score-box" style="border-left: 1px solid var(--border-color); padding-left: 1.5rem;">
+                            <span class="score-label">MetaPashu Score</span>
+                            <span class="score-val" style="color: var(--points-purple);" id="prof-metapashu-score">94/100</span>
+                        </div>
+                        <div class="score-box" style="border-left: 1px solid var(--border-color); padding-left: 1.5rem;">
+                            <span class="score-label">Genetic Purity</span>
+                            <span class="score-val" style="color: var(--accent-orange);" id="prof-genetic-purity">95.8%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Metric strip card row -->
+            <div class="metric-strip-cards">
+                <div class="strip-item">
+                    <div class="strip-lbl">Today's Milk</div>
+                    <div class="strip-val" id="prof-metric-today-milk">24.2 Liters</div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-lbl">Peak Yield</div>
+                    <div class="strip-val" id="prof-metric-peak-yield">28.0 Liters</div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-lbl">Lactation No</div>
+                    <div class="strip-val" id="prof-metric-lactation-no">3rd Lactation</div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-lbl">Days in Milk</div>
+                    <div class="strip-val" id="prof-metric-days-milk">142 Days</div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-lbl">Last Calving</div>
+                    <div class="strip-val" id="prof-metric-last-calving">Jan 20, 2026</div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-lbl">Next Prediction</div>
+                    <div class="strip-val" id="prof-metric-next-pred" style="color: var(--accent-orange);">July 2 (Heat)</div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-lbl">Reproductive Status</div>
+                    <div class="strip-val" id="prof-metric-repro-status" style="color: var(--primary-green);">AI Confirmed</div>
+                </div>
+            </div>
+
+            <!-- Sub Nav Tabs (Filtering Cards on Click) -->
+            <div class="profile-nav-tabs">
+                <button class="tab-link active" onclick="switchProfileTab('overview', this)">Overview</button>
+                <button class="tab-link" onclick="switchProfileTab('milk-health', this)">Milk & Health</button>
+                <button class="tab-link" onclick="switchProfileTab('reproduction', this)">Reproduction</button>
+                <button class="tab-link" onclick="switchProfileTab('genetics', this)">Genetics & Lineage</button>
+                <button class="tab-link" onclick="switchProfileTab('iot-labs', this)">IoT & Lab records</button>
+            </div>
+
+            <!-- Details grid cards -->
+            <div class="profile-details-grid">
+                
+                <!-- MILK PERFORMANCE (milk-health) -->
+                <div class="detail-card" data-tab="milk-health">
+                    <div class="detail-card-header">
+                        <span><i class="fa-solid fa-chart-line"></i> Milk Performance</span>
+                        <span id="prof-header-milk-avg" style="font-size: 0.7rem; color: var(--milk-blue)">Daily Avg: 22.1L</span>
+                    </div>
+                    <div class="detail-data-list" id="prof-card-milk">
+                        <div class="detail-data-row"><span>Fat content</span><strong>4.5%</strong></div>
+                        <div class="detail-data-row"><span>SNF content</span><strong>8.8%</strong></div>
+                        <div class="detail-data-row"><span>Somatic Cell Count (SCC)</span><strong>120k / mL</strong></div>
+                        <div class="detail-data-row"><span>Mastitis check</span><strong style="color: var(--secondary-green)">Clear</strong></div>
+                    </div>
+                </div>
+
+                <!-- HEALTH RECORDS (milk-health) -->
+                <div class="detail-card" data-tab="milk-health">
+                    <div class="detail-card-header">
+                        <span><i class="fa-solid fa-heart-pulse"></i> Health Records</span>
+                        <span id="prof-header-health-status" class="badge-tag healthy">Clear</span>
+                    </div>
+                    <div class="detail-data-list" id="prof-card-health">
+                        <div class="detail-data-row"><span>FMD vaccine</span><strong>Completed (Feb 12)</strong></div>
+                        <div class="detail-data-row"><span>HS vaccine</span><strong>Completed (Mar 20)</strong></div>
+                        <div class="detail-data-row"><span>Deworming status</span><strong>100% Up to Date</strong></div>
+                        <div class="detail-data-row"><span>Udder Health index</span><strong>EXC (Excellent)</strong></div>
+                    </div>
+                </div>
+
+                <!-- REPRODUCTION DETAILS (reproduction) -->
+                <div class="detail-card" data-tab="reproduction">
+                    <div class="detail-card-header">
+                        <span><i class="fa-solid fa-calendar-days"></i> Reproduction & AI Cycles</span>
+                        <span id="prof-header-repro-status" style="font-size: 0.7rem; color: var(--accent-orange)">AI Due</span>
+                    </div>
+                    <div class="detail-data-list" id="prof-card-repro">
+                        <div class="detail-data-row"><span>Last Insemination Date</span><strong>April 15, 2026</strong></div>
+                        <div class="detail-data-row"><span>Semen ID / Bull</span><strong>Vishal-99 (Gir)</strong></div>
+                        <div class="detail-data-row"><span>Pregnancy Test status</span><strong style="color: var(--secondary-green)">Confirmed (2 Mos)</strong></div>
+                        <div class="detail-data-row"><span>Expected Calving Date</span><strong>Jan 25, 2027</strong></div>
+                    </div>
+                </div>
+
+                <!-- GENETICS (genetics) -->
+                <div class="detail-card" data-tab="genetics">
+                    <div class="detail-card-header">
+                        <span><i class="fa-solid fa-code-branch"></i> Genetic & Lineage</span>
+                        <span style="font-size: 0.7rem;">Sire verified</span>
+                    </div>
+                    <div class="detail-data-list" id="prof-card-genetics">
+                        <div class="detail-data-row"><span>Sire (Father)</span><strong>Vishal-99 (Gir Bull)</strong></div>
+                        <div class="detail-data-row"><span>Dam (Mother)</span><strong>Radha-II (Gir Cow)</strong></div>
+                        <div class="detail-data-row"><span>Casein allele</span><strong>A2/A2 Certified</strong></div>
+                        <div class="detail-data-row"><span>Breed Purity index</span><strong>95.8% Gir Purity</strong></div>
+                    </div>
+                </div>
+
+                <!-- IOT LOGS (iot-labs) -->
+                <div class="detail-card" data-tab="iot-labs">
+                    <div class="detail-card-header">
+                        <span><i class="fa-solid fa-wave-square"></i> Chimertech IoT Logs</span>
+                        <span id="prof-header-iot-status" style="font-size: 0.7rem; color: var(--secondary-green)">Online</span>
+                    </div>
+                    <div class="detail-data-list" id="prof-card-iot">
+                        <div class="detail-data-row"><span>Rumen Temperature</span><strong>38.7°C (Normal)</strong></div>
+                        <div class="detail-data-row"><span>Rumination time</span><strong>420 mins/day</strong></div>
+                        <div class="detail-data-row"><span>Active hours</span><strong>8.5 hours</strong></div>
+                        <div class="detail-data-row"><span>Vet Remarks</span><strong>Healthy udder, ideal condition.</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ANIMAL REGISTRATION FLOW ==================== -->
+        <section id="screen-register" class="screen-view">
+            <div class="registration-wizard">
+                <div class="step-indicator-bar">
+                    <span class="step-indicator-item completed">1. Photo</span>
+                    <span class="step-indicator-item active">2. Basic Details</span>
+                    <span class="step-indicator-item">3. Location</span>
+                    <span class="step-indicator-item">4. Milk Data</span>
+                    <span class="step-indicator-item">5. Vet Verification</span>
+                </div>
+
+                <div class="wizard-body">
+                    <!-- Wizard Form -->
+                    <div class="wizard-form-container">
+                        <div class="section-title"><i class="fa-solid fa-edit"></i> Basic Cattle Registration</div>
+                        
+                        <div class="form-group">
+                            <label>Cattle Photo Upload</label>
+                            <div class="photo-uploader-box">
+                                <i class="fa-solid fa-camera"></i>
+                                <h4>Take / Upload a Photo of your cow</h4>
+                                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Ensure cattle is in bright light with side profile visible</p>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label>Cattle Name</label>
+                                <input type="text" id="reg-input-name" placeholder="e.g. Gauri / Mohini">
+                            </div>
+                            <div class="form-group">
+                                <label>Cattle Breed Type</label>
+                                <select id="reg-input-breed">
+                                    <option>Select Breed</option>
+                                    <option>Gir Cow</option>
+                                    <option>Sahiwal Cow</option>
+                                    <option>Red Sindhi</option>
+                                    <option>Murrah Buffalo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label>Birth Year</label>
+                                <input type="number" placeholder="e.g. 2021">
+                            </div>
+                            <div class="form-group">
+                                <label>Lactation Number</label>
+                                <select>
+                                    <option>1st Lactation</option>
+                                    <option>2nd Lactation</option>
+                                    <option>3rd Lactation</option>
+                                    <option>4th or more</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn-voice"><i class="fa-solid fa-microphone"></i> Voice Help</button>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn-secondary">Back</button>
+                                <button class="btn-primary" onclick="triggerRegistrationSuccess()">Save & Continue</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wizard Help Card -->
+                    <div class="help-card">
+                        <h4><i class="fa-solid fa-circle-question"></i> Registration Help</h4>
+                        <ul>
+                            <li>Make sure to type the correct birth year to help AI predict lactation curves.</li>
+                            <li>Uploading a clear profile photograph unlocks **+50 reward points** instantly.</li>
+                            <li>Veterinary verification is free and will be scheduled automatically after submission.</li>
+                        </ul>
+                        <div style="background-color: #ffffff; border-radius: 0.5rem; padding: 0.75rem; border: 1px solid #d9f99d; margin-top: auto; text-align: center;">
+                            <span style="font-size: 0.65rem; text-transform: uppercase; font-weight: 700; color: #4d7c0f;">Language Switch</span>
+                            <button class="btn-secondary" style="padding: 0.25rem 0.5rem; width: 100%; font-size: 0.75rem; margin-top: 0.25rem; font-weight: 700; color: var(--primary-green); border-color: var(--primary-green);">कैटल रजिस्ट्रेशन हिंदी में</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wizard Success Popup Mock (Initially Hidden) -->
+            <div id="registration-success-view" class="success-screen-wrapper" style="display: none; margin-top: 1.5rem;">
+                <div class="success-icon-badge"><i class="fa-solid fa-circle-check"></i></div>
+                <h2>Cattle Registered Successfully!</h2>
+                <p>Your animal has been enrolled into the roster.</p>
+                <div class="success-details-card">
+                    <img id="reg-success-avatar" src="assets/cow_gauri.png" alt="Registered Cow" class="success-cow-avatar">
+                    <strong id="reg-success-id">MetaPashu ID: #GIR-0752</strong>
+                    <div style="font-size: 0.8rem; margin-top: 0.5rem;">
+                        <strong>Breed:</strong> <span id="reg-success-breed">Gir Cow</span> • <strong>Name:</strong> <span id="reg-success-name">Gauri</span><br>
+                        <strong>Owner:</strong> Ramesh Singh
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="switchScreen('dashboard')">Go to Dashboard</button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. REWARDS PAGE SCREEN ==================== -->
+        <section id="screen-rewards" class="screen-view">
+            <!-- Rewards Hero banner -->
+            <div class="rewards-header-card">
+                <div class="rewards-headline">
+                    <h2>Earn Points. Unlock Farm Benefits.</h2>
+                    <p>MetaPashu gamification points help you redeem medical kits, semen straws, and consult vets for free.</p>
+                </div>
+                <div class="rewards-balance-container">
+                    <div class="rewards-points-count" id="rewards-points-total">0</div>
+                    <div class="rewards-points-lbl">Raman's Point Balance</div>
+                </div>
+            </div>
+
+            <!-- Rewards Grid -->
+            <div class="rewards-double-grid">
+                
+                <!-- Left panel: Redeem Points -->
+                <div>
+                    <div class="section-title"><i class="fa-solid fa-gift"></i> Redeem Points for Farm Benefits</div>
+                    <div class="rewards-redeem-grid">
+                        <div class="redeem-card">
+                            <div class="redeem-img-box"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                            <div class="redeem-info">
+                                <h4>Deworming Kit</h4>
+                                <div class="redeem-cost">500 Points</div>
+                            </div>
+                            <button class="btn-redeem" onclick="redeemReward('Deworming Kit', 500)">Redeem Kit</button>
+                        </div>
+
+                        <div class="redeem-card">
+                            <div class="redeem-img-box"><i class="fa-solid fa-user-doctor"></i></div>
+                            <div class="redeem-info">
+                                <h4>Vet Video Consultation</h4>
+                                <div class="redeem-cost">800 Points</div>
+                            </div>
+                            <button class="btn-redeem" onclick="redeemReward('Vet Consultation', 800)">Request Call</button>
+                        </div>
+
+                        <div class="redeem-card">
+                            <div class="redeem-img-box"><i class="fa-solid fa-wheat-awn"></i></div>
+                            <div class="redeem-info">
+                                <h4>Mineral Mixture (5 Kg)</h4>
+                                <div class="redeem-cost">1,200 Points</div>
+                            </div>
+                            <button class="btn-redeem" onclick="redeemReward('Mineral Mixture', 1200)">Order Pack</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right panel: How to earn points & Achievements -->
+                <div class="side-card-panel">
+                    <div class="section-title"><i class="fa-solid fa-star"></i> How to Earn Points</div>
+                    
+                    <div class="earn-task-row">
+                        <div class="earn-task-info">
+                            <i class="fa-solid fa-camera"></i>
+                            <span class="earn-task-lbl">Upload Cattle Photo</span>
+                        </div>
+                        <span class="earn-points-payout">+50 Pts</span>
+                    </div>
+
+                    <div class="earn-task-row">
+                        <div class="earn-task-info">
+                            <i class="fa-solid fa-tint"></i>
+                            <span class="earn-task-lbl">Update Daily Milk Records</span>
+                        </div>
+                        <span class="earn-points-payout">+20 Pts / Day</span>
+                    </div>
+
+                    <div class="earn-task-row">
+                        <div class="earn-task-info">
+                            <i class="fa-solid fa-shield-check"></i>
+                            <span class="earn-task-lbl">Complete Vet Verification</span>
+                        </div>
+                        <span class="earn-points-payout">+200 Pts</span>
+                    </div>
+
+                    <div class="earn-task-row">
+                        <div class="earn-task-info">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span class="earn-task-lbl">Refer a Neighbor Farmer</span>
+                        </div>
+                        <span class="earn-points-payout">+500 Pts</span>
+                    </div>
+
+                    <!-- Achievements and Badges -->
+                    <div style="margin-top: 1rem;">
+                        <div class="section-title" style="font-size: 1rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-award"></i> Trophies & Badges</div>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;" id="rewards-badges-box">
+                            <span class="badge-tag" style="padding: 0.35rem 0.6rem; opacity: 0.4;"><i class="fa-solid fa-lock"></i> Locked</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 5. BREEDING BULL INDEX SCREEN ==================== -->
+        <section id="screen-bulls" class="screen-view">
+            <!-- Bull Hero Banner -->
+            <div class="bull-index-hero">
+                <div>
+                    <h2 style="font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800; color: var(--text-dark);">Verified Breeding Bull Index</h2>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem;">Discover high-performing, genomics-verified breeding bulls to improve offspring genetics.</p>
+                </div>
+                <div style="display: flex; gap: 1.5rem; text-align: center;">
+                    <div style="background-color: rgba(4, 120, 87, 0.05); padding: 0.5rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                        <strong style="font-size: 1.25rem; color: var(--primary-green); font-family: var(--font-heading);">120+</strong>
+                        <div style="font-size: 0.65rem; text-transform: uppercase; font-weight: 700;">Verified Bulls</div>
+                    </div>
+                    <div style="background-color: rgba(4, 120, 87, 0.05); padding: 0.5rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                        <strong style="font-size: 1.25rem; color: var(--primary-green); font-family: var(--font-heading);">95%</strong>
+                        <div style="font-size: 0.65rem; text-transform: uppercase; font-weight: 700;">Avg Fertility</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters bar -->
+            <div class="bull-filter-bar">
+                <input type="text" class="filter-input" placeholder="Search Bull by Name or ID..." style="flex: 1; min-width: 200px;">
+                <select class="filter-input">
+                    <option>All Breeds</option>
+                    <option>Gir Breed</option>
+                    <option>Sahiwal Breed</option>
+                    <option>Murrah Breed</option>
+                </select>
+                <select class="filter-input">
+                    <option>All Locations</option>
+                    <option>Karnal</option>
+                    <option>Rohtak</option>
+                    <option>Hisar</option>
+                </select>
+                <select class="filter-input">
+                    <option>Sort: Highest Index</option>
+                    <option>Sort: Progeny Yield</option>
+                </select>
+            </div>
+
+            <!-- Bull Index Listings -->
+            <div class="bull-list-grid">
+                <!-- Bull Card 1 -->
+                <div class="bull-card">
+                    <img src="assets/bull_index.png" alt="Vishal-99 Bull" class="bull-card-img">
+                    <div class="bull-card-title-row">
+                        <div>
+                            <h3 class="bull-name">Vishal-99</h3>
+                            <span class="bull-breed-tag">Gir Breed</span>
+                        </div>
+                        <div class="badge-tag verified">Verified Gold</div>
+                    </div>
+                    
+                    <div class="bull-scores">
+                        <div class="bull-score-box">
+                            <span class="bull-score-lbl">Bull Index</span>
+                            <span class="bull-score-val">95/100</span>
+                        </div>
+                        <div class="bull-score-box" style="border-left: 1px solid var(--border-color)">
+                            <span class="bull-score-lbl">Fertility</span>
+                            <span class="bull-score-val" style="color: var(--secondary-green)">92%</span>
+                        </div>
+                        <div class="bull-score-box" style="border-left: 1px solid var(--border-color)">
+                            <span class="bull-score-lbl">Progeny Yield</span>
+                            <span class="bull-score-val points-purple">+18%</span>
+                        </div>
+                    </div>
+
+                    <div class="bull-details-list">
+                        <div class="bull-detail-row">
+                            <span class="bull-detail-lbl">Owner / Station</span>
+                            <span class="bull-detail-val">National Semen Lab</span>
+                        </div>
+                        <div class="bull-detail-row">
+                            <span class="bull-detail-lbl">Genomic Profile</span>
+                            <span class="bull-detail-val">A2/A2 certified</span>
+                        </div>
+                        <div class="bull-detail-row">
+                            <span class="bull-detail-lbl">Disease Screening</span>
+                            <span class="bull-detail-val" style="color: var(--secondary-green);">FMD & Brucellosis Clear</span>
+                        </div>
+                    </div>
+
+                    <div class="bull-actions">
+                        <button class="btn-primary" onclick="alert('Breeding Request semen straws successfully sent to National Semen Lab.')">Request semen</button>
+                        <button class="btn-secondary">Details</button>
+                        <button class="btn-favorite-bull"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+
+                <!-- Bull Card 2 -->
+                <div class="bull-card">
+                    <div class="bull-card-img" style="background-color: #f3f4f6; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--primary-green); font-family: var(--font-heading); font-weight: 800;">B</div>
+                    <div class="bull-card-title-row">
+                        <div>
+                            <h3 class="bull-name">Arjun-07</h3>
+                            <span class="bull-breed-tag">Sahiwal Breed</span>
+                        </div>
+                        <div class="badge-tag verified">Verified Gold</div>
+                    </div>
+                    
+                    <div class="bull-scores">
+                        <div class="bull-score-box">
+                            <span class="bull-score-lbl">Bull Index</span>
+                            <span class="bull-score-val">92/100</span>
+                        </div>
+                        <div class="bull-score-box" style="border-left: 1px solid var(--border-color)">
+                            <span class="bull-score-lbl">Fertility</span>
+                            <span class="bull-score-val" style="color: var(--secondary-green)">90%</span>
+                        </div>
+                        <div class="bull-score-box" style="border-left: 1px solid var(--border-color)">
+                            <span class="bull-score-lbl">Progeny Yield</span>
+                            <span class="bull-score-val points-purple">+14%</span>
+                        </div>
+                    </div>
+
+                    <div class="bull-details-list">
+                        <div class="bull-detail-row">
+                            <span class="bull-detail-lbl">Owner / Station</span>
+                            <span class="bull-detail-val">Karnal Breeding Co.</span>
+                        </div>
+                        <div class="bull-detail-row">
+                            <span class="bull-detail-lbl">Genomic Profile</span>
+                            <span class="bull-detail-val">A2/A2 certified</span>
+                        </div>
+                        <div class="bull-detail-row">
+                            <span class="bull-detail-lbl">Disease Screening</span>
+                            <span class="bull-detail-val" style="color: var(--secondary-green);">FMD & TB Clear</span>
+                        </div>
+                    </div>
+
+                    <div class="bull-actions">
+                        <button class="btn-primary" onclick="alert('Breeding Request semen straws successfully sent to Karnal Breeding Co.')">Request semen</button>
+                        <button class="btn-secondary">Details</button>
+                        <button class="btn-favorite-bull"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. VETERINARIAN PORTAL SCREEN ==================== -->
+        <section id="screen-vet" class="screen-view">
+            <!-- Vet Profile chip card header -->
+            <div class="vet-profile-card">
+                <div class="vet-avatar-row">
+                    <img src="assets/farmer_ramesh.png" alt="Dr. Satish Verma" class="vet-avatar" style="filter: hue-rotate(120deg);">
+                    <div>
+                        <div class="vet-name">Dr. Satish Verma</div>
+                        <div class="vet-sub">BVSc & AH • Veterinary Officer • Registration ID: #VET-9821</div>
+                    </div>
+                </div>
+                <div class="vet-online-toggle">
+                    <div class="vet-online-indicator"></div>
+                    <span>Online & Receiving Requests</span>
+                </div>
+            </div>
+
+            <!-- Vet summaries metric grids -->
+            <div class="summary-grid">
+                <div class="metric-card animals">
+                    <div>
+                        <div class="metric-label">Pending Verifications</div>
+                        <div class="metric-value">3 requests</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-shield-check"></i></div>
+                </div>
+                <div class="metric-card alerts">
+                    <div>
+                        <div class="metric-label">Herd Health Alerts</div>
+                        <div class="metric-value" style="color: var(--accent-orange);">1 Active Alarm</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                </div>
+                <div class="metric-card milk">
+                    <div>
+                        <div class="metric-label">Today's Visits</div>
+                        <div class="metric-value">2 Scheduled</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                </div>
+                <div class="metric-card verified">
+                    <div>
+                        <div class="metric-label">Cattle Under Care</div>
+                        <div class="metric-value">140 animals</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                </div>
+            </div>
+
+            <!-- Verification request split view -->
+            <div class="dashboard-split-layout">
+                <div>
+                    <div class="section-title"><i class="fa-solid fa-file-signature"></i> Pending Cattle Verification Requests</div>
+                    <div class="vet-requests-list">
+                        <div class="vet-request-card">
+                            <div class="vet-request-info">
+                                <span class="vet-request-cow">Gouri (Gir Cow)</span>
+                                <span class="vet-request-sub">Owner: Ramesh Singh • Karnal, Haryana • Daily yield: 24L</span>
+                            </div>
+                            <div class="vet-actions-btns">
+                                <button class="vet-btn-verify" onclick="alert('Verification approved. Cattle #GIR-0752 status updated to Verified.')">Approve Verification</button>
+                                <button class="btn-secondary" style="padding: 0.4rem 0.85rem; font-size: 0.725rem;">Reject</button>
+                            </div>
+                        </div>
+
+                        <div class="vet-request-card">
+                            <div class="vet-request-info">
+                                <span class="vet-request-cow">Mohini (Murrah Buffalo)</span>
+                                <span class="vet-request-sub">Owner: Hari Prasad • Karnal, Haryana • Daily yield: 18L</span>
+                            </div>
+                            <div class="vet-actions-btns">
+                                <button class="vet-btn-verify" onclick="alert('Verification approved. Cattle #MRH-0104 status updated to Verified.')">Approve Verification</button>
+                                <button class="btn-secondary" style="padding: 0.4rem 0.85rem; font-size: 0.725rem;">Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side-card-panel">
+                    <div class="section-title"><i class="fa-solid fa-bolt"></i> Quick Actions</div>
+                    <button class="btn-primary" style="width: 100%; text-align: left;" onclick="alert('Opening lab file uploader modal.')"><i class="fa-solid fa-flask"></i> Upload Lab / Test Results</button>
+                    <button class="btn-secondary" style="width: 100%; text-align: left; margin-top: 0.5rem;" onclick="alert('Opening case notepad uploader.')"><i class="fa-solid fa-pen-to-square"></i> Record New Case Notes</button>
+                    <button class="btn-secondary" style="width: 100%; text-align: left; margin-top: 0.5rem;" onclick="alert('Opening farm visit scheduler calendar.')"><i class="fa-solid fa-calendar-plus"></i> Schedule Farm Visit</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== LOGIN MODAL ==================== -->
+        <div id="login-modal" class="login-modal-overlay hidden">
+            <div class="login-modal-card">
+                <div class="login-modal-header">
+                    <h3>Farmer Sign In</h3>
+                    <p>Enter details to link your MetaPashu Agri-Twin account</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>Farmer ID</label>
+                    <input type="text" id="login-farmer-id" value="RAM-7821">
+                </div>
+                
+                <div class="form-group">
+                    <label>Security Pin</label>
+                    <input type="password" id="login-pin" value="••••" readonly>
+                </div>
+                
+                <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                    <button class="btn-secondary" style="flex: 1;" onclick="closeLoginModal()">Cancel</button>
+                    <button class="btn-primary" style="flex: 1;" onclick="submitLogin()">Sign In</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Footer -->
+        <footer class="footer-bar">
+            <div>&copy; 2026 MetaPashu Agri-Tech Ecosystem. Verified Rural Node Karnal-082.</div>
+            <div class="footer-actions">
+                <button class="btn-backend-guide" onclick="toggleBackendGuide()"><i class="fa-solid fa-code"></i> Backend API Guide</button>
+                <div class="system-status-indicator">
+                    <div class="status-dot"></div>
+                    <span id="backend-status-text">Server: Live (Simulated)</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- BACKEND API CONNECTION GUIDE MODAL -->
+    <div id="backend-guide-modal" class="login-modal-overlay hidden">
+        <div class="login-modal-card backend-modal-card">
+            <div class="login-modal-header">
+                <h3><i class="fa-solid fa-network-wired"></i> Backend Connect Guide</h3>
+                <p>Connect this premium frontend twin dashboard to your Node.js or Python backend.</p>
+            </div>
+            
+            <div class="backend-guide-tabs">
+                <button class="guide-tab-btn active" onclick="switchGuideTab('node', this)">Node.js Express</button>
+                <button class="guide-tab-btn" onclick="switchGuideTab('python', this)">Python FastAPI</button>
+            </div>
+            
+            <div class="guide-code-content" id="guide-code-node">
+<pre><code>// 1. Install express & cors: npm install express cors
+const express = require('express');
+const cors = require('cors');
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// mock database of cows
+let cows = [
+  { id: 'gauri', name: 'Gauri', breed: 'Gir Cow', yield: 24.2 },
+  { id: 'ganga', name: 'Ganga', breed: 'Sahiwal', yield: 28.5 }
+];
+
+// 2. Define endpoints
+app.get('/api/cows', (req, res) => {
+  res.json({ success: true, data: cows });
+});
+
+app.post('/api/cows/register', (req, res) => {
+  const newCow = req.body;
+  cows.push(newCow);
+  res.json({ success: true, message: 'Cattle enrolled!' });
+});
+
+app.listen(3000, () => console.log('API running on port 3000'));
+</code></pre>
+            </div>
+
+            <div class="guide-code-content hidden" id="guide-code-python">
+<pre><code># 1. Install fastapi & uvicorn: pip install fastapi uvicorn
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# endpoints
+@app.get("/api/cows")
+def get_cows():
+    return {"success": True, "data": []}
+</code></pre>
+            </div>
+            
+            <div class="form-group" style="margin-top: 0.5rem;">
+                <label>Real API Base URL</label>
+                <input type="text" id="api-base-url-input" placeholder="http://localhost:3000" style="font-family: monospace;">
+                <p style="font-size: 0.65rem; color: var(--text-muted); margin-top: 0.15rem;">Enter backend URL to initiate live fetch requests in app.js</p>
+            </div>
+            
+            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                <button class="btn-secondary" onclick="toggleBackendGuide()">Close</button>
+                <button class="btn-primary" onclick="connectToRealBackend()">Connect Backend</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
